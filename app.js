@@ -1,8 +1,9 @@
 const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
+
 const app = express();
-const port = 5500;
+const port = process.env.PORT || 5500; // ✅ Use environment variable for Render
 
 // ✅ Database connection
 const dbConnection = require('./db/dbConfig');
@@ -10,16 +11,17 @@ const dbConnection = require('./db/dbConfig');
 // ✅ Import routes and middleware
 const userRoute = require('./routes/userRoute');
 const questionRoute = require('./routes/questionRoute');
-const authMiddleware = require('./middleware/authMiddleware'); // <-- fixed spelling
+const authMiddleware = require('./middleware/authMiddleware'); // <-- spelling fixed
 
-// ✅ Enable CORS for your React frontend
+// ✅ Enable CORS for your frontend
+const allowedOrigin = process.env.FRONTEND_URL || 'http://localhost:5173';
 app.use(cors({
-  origin: 'http://localhost:5173', // Your React app URL (Vite default)
+  origin: allowedOrigin,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   credentials: true
 }));
 
-// ✅ Middleware to parse JSON data
+// ✅ Middleware to parse JSON
 app.use(express.json());
 
 // ✅ Use routes

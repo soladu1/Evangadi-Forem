@@ -1,15 +1,15 @@
 // routes/questionRoute.js
 const express = require("express");
 const router = express.Router();
-const authMiddleware = require("../middleware/authMiddleware"); // ✅ make sure folder name is correct
+const authMiddleware = require("../middleware/authMiddleware"); // ✅ keep folder name correct
 const { StatusCodes } = require("http-status-codes");
 const dbconnection = require("../db/dbConfig");
 
-// ✅ Controller function (kept inline so nothing breaks)
+// ✅ Controller function for posting a question
 async function postQuestion(req, res) {
   try {
     const { title, description, tag } = req.body;
-    const userId = req.user.userid; // From authMiddleware
+    const userId = req.user.userid; // from authMiddleware
 
     if (!title || !description) {
       return res
@@ -34,10 +34,10 @@ async function postQuestion(req, res) {
   }
 }
 
-// ✅ Route definition for posting questions
+// ✅ POST /api/questions
 router.post("/", authMiddleware, postQuestion);
 
-// ✅ New GET route to fetch all questions
+// ✅ GET /api/questions - fetch all questions
 router.get("/", async (req, res) => {
   try {
     const [rows] = await dbconnection.execute(

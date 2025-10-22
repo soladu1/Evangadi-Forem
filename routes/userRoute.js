@@ -1,16 +1,15 @@
 const express = require("express");
 const router = express.Router();
-const authMiddelware = require("../middleware/authMiddleware");
-// Import controller functions
+const authMiddleware = require("../middleware/authMiddleware"); // fixed spelling
 const { register, login, checkUser } = require("../controller/controller");
 
-// Register route
+// ✅ Register route
 router.post("/register", register);
 
-// Login route
+// ✅ Login route
 router.post("/login", login);
 
-// Check user route
-router.get("/check", authMiddelware, checkUser);
+// ✅ Check user route (protected)
+router.get("/check", authMiddleware, checkUser);
 
 module.exports = router;
