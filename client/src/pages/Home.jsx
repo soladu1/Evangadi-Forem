@@ -1,7 +1,7 @@
 // src/pages/Home.jsx
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "../axiosConfig"; // ✅ use centralized axios config
+import axios from "../axiosConfig";
 
 function Home() {
   const navigate = useNavigate();
@@ -21,7 +21,6 @@ function Home() {
       const token = localStorage.getItem("token");
 
       if (!token) {
-        // No token, redirect to login
         navigate("/login");
         return;
       }
@@ -30,12 +29,13 @@ function Home() {
         const res = await axios.get("/users/check", {
           headers: { Authorization: `Bearer ${token}` },
         });
-
         console.log("✅ Authenticated user:", res.data);
         setIsAuthenticated(true);
       } catch (err) {
-        console.error("❌ Auth check failed:", err.response?.data?.message || err.message);
-        // Token invalid or expired, remove and redirect
+        console.error(
+          "❌ Auth check failed:",
+          err.response?.data?.message || err.message
+        );
         localStorage.removeItem("token");
         navigate("/login");
       } finally {
@@ -79,8 +79,13 @@ function Home() {
     }
   };
 
+  // ✅ Go to Question Page (navigate)
+  const handleGoToQuestions = () => {
+    navigate("/questions"); // Clean navigation route
+  };
+
   if (loading) return <p>Loading...</p>;
-  if (!isAuthenticated) return null; // Prevent rendering until auth check completes
+  if (!isAuthenticated) return null;
 
   return (
     <div style={styles.pageContainer}>
@@ -112,15 +117,25 @@ function Home() {
 
         <div style={styles.formContainer}>
           <h3 style={styles.formTitle}>Ask a public question</h3>
-          <a href="/questions" style={styles.subLink}>
+          {/* ✅ Fixed navigation */}
+          <button
+            style={{
+              ...styles.subLink,
+              cursor: "pointer",
+              background: "none",
+              border: "none",
+              padding: 0,
+            }}
+            onClick={handleGoToQuestions}
+          >
             Go to Question page
-          </a>
+          </button>
 
-          {/* ✅ Success / Error messages */}
+          {/* ✅ Messages */}
           {successMessage && <p style={{ color: "green" }}>{successMessage}</p>}
           {errorMessage && <p style={{ color: "red" }}>{errorMessage}</p>}
 
-          {/* ✅ Inputs bound to state */}
+          {/* ✅ Form inputs */}
           <input
             type="text"
             placeholder="Title"
@@ -222,7 +237,7 @@ const styles = {
     display: "block",
     color: "#555",
     marginBottom: "20px",
-    textDecoration: "none",
+    textDecoration: "underline",
     fontSize: "14px",
   },
   input: {

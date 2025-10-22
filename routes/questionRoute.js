@@ -34,7 +34,22 @@ async function postQuestion(req, res) {
   }
 }
 
-// ✅ Route definition
+// ✅ Route definition for posting questions
 router.post("/", authMiddleware, postQuestion);
+
+// ✅ New GET route to fetch all questions
+router.get("/", async (req, res) => {
+  try {
+    const [rows] = await dbconnection.execute(
+      "SELECT * FROM questions ORDER BY questionid DESC"
+    );
+    return res.status(StatusCodes.OK).json(rows);
+  } catch (error) {
+    console.error("❌ Error fetching questions:", error);
+    return res
+      .status(StatusCodes.INTERNAL_SERVER_ERROR)
+      .json({ message: "Server error" });
+  }
+});
 
 module.exports = router;
